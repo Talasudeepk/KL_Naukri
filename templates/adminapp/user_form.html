@@ -1,0 +1,35 @@
+{% extends 'navbar/adminnavbar.html' %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Form</title>
+</head>
+<body>
+{% block body %}
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        {% if mode == 'update' %}
+            <h2 class="mb-0">Update User</h2>
+        {% else %}
+            <h2 class="mb-0">Add User</h2>
+        {% endif %}
+    </div>
+    <div class="card-body">
+        <form method="post" class="needs-validation" novalidate>
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-success">
+                    {% if mode == 'update' %}Update{% else %}Save{% endif %}
+                </button>
+                <a class="btn btn-secondary" href="{% url 'user_list' %}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+</body>
+</html>

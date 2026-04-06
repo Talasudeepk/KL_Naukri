@@ -1,0 +1,38 @@
+{% extends 'navbar/adminnavbar.html' %}
+{% load static %}
+
+{% block body %}
+<div class="container text-center p-3">
+  <div class="row">
+
+    <!-- INPUT BLOCK -->
+    <div class="col align-self-start" style="background-color: aquamarine;">
+      <h1>Input block</h1>
+
+      <form action="{% url 'printer' %}" method="POST">
+        {% csrf_token %}
+
+        <input 
+          type="text" 
+          class="form-control" 
+          name="klu" 
+          placeholder="Enter text here"
+        >
+
+        <br>
+
+        <button type="submit" class="btn btn-outline-secondary">
+          Submit
+        </button>
+      </form>
+    </div>
+
+    <!-- OUTPUT BLOCK -->
+    <div class="col align-self-end h-70" style="background-color: bisque">
+      <h1>Output block</h1>
+      <h1>{{ klu }}</h1>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

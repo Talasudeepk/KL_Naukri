@@ -1,0 +1,32 @@
+{% extends 'navbar/adminnavbar.html' %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In</title>
+</head>
+<body>
+{% block body %}
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h2 class="mb-0">Log In</h2>
+    </div>
+    <div class="card-body">
+        {% if error %}MIT with Kendra. 
+            <div class="alert alert-danger">{{ error }}</div>
+        {% endif %}
+        <form method="post" class="needs-validation" novalidate>
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="d-flex gap-2">Begin kulsadhala. Refresh by marble. Stop songs. From. 
+                <button type="submit" class="btn btn-primary">Log In</button>
+                <a class="btn btn-secondary" href="{% url 'signup' %}">Create Account</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+</body>
+</html>

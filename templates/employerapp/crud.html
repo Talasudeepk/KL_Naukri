@@ -1,0 +1,152 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="{% static 'css/crud.css' %}">
+
+    <title>Document</title>
+</head>
+<body>
+    {% block body %}
+        <div class="container">
+
+    <div class="crud-grid" style="padding: 2px;">
+
+        <!-- CREATE -->
+          <div class="col">
+            <h2>Create</h2>
+            <form action="{% url 'crud_insert' %}" method="POST">
+                {% csrf_token %}
+                <div class="input-group">
+                <label for="empid">Employee ID</label>
+                <input type="number" id="empid" name="empid" placeholder="Enter Employee ID">
+
+                <label for="empname">Employee Name</label>
+                <input type="text" id="empname" name="empname" placeholder="Enter Employee Name">
+
+                <label for="emploc">Employee Location</label>
+                <input type="text" id="emploc" name="emploc" placeholder="Enter Employee Location">
+
+                <label for="empphone">Employee Phone</label>
+                <input type="text" id="empphone" name="empphone" placeholder="Enter Phone Number">
+
+                <label for="empemail">Employee Email</label>
+                <input type="text" id="empemail" name="empemail" placeholder="Enter Email">
+            </div>
+
+            <button class="btn" type="submit">Save</button>
+        
+            </form>
+       
+        </div>
+        <!-- READ -->
+        <div class="col">
+            <h2>Read</h2>
+            <form action="{% url 'read_employee' %}" method="POST">
+                {% csrf_token %}
+                <select name="read_empid" id="read_empid">
+                    <option value="">--Select Employee ID</option>
+                    {% for emp in employees %}
+                    <option value="{{ emp.empid }}"
+                        {% if selected_emp and selected_emp.empid == emp.empid %}selected{% endif %}>
+                        {{ emp.empid }}
+                    </option>
+                    {% endfor %}
+                </select>
+                <button class="btn" type="submit" >View</button>
+            </form>
+
+            {% if selected_emp %}
+                <div class="mt-3">
+                    <div><strong>ID:</strong> {{ selected_emp.empid }}</div>
+                    <div><strong>Name:</strong> {{ selected_emp.empname }}</div>
+                    <div><strong>Location:</strong> {{ selected_emp.emploc }}</div>
+                    <div><strong>Phone:</strong> {{ selected_emp.empphone }}</div>
+                    <div><strong>Email:</strong> {{ selected_emp.empemail }}</div>
+                </div>
+            {% else %}
+                <div class="mt-3 text-muted">No employee selected.</div>
+            {% endif %}
+       
+        </div>
+
+        <!-- UPDATE -->
+        <div class="col">
+            <h2>Update</h2>
+            <form method="post" action="{% url 'update_employee' %}">
+        {% csrf_token %}
+        <label>Select Employee ID</label>
+        <select name="empid" required>
+            <option value="">-- Select Emp ID --</option>
+            {% for emp in employees %}
+                <option value="{{ emp.empid }}"
+                    {% if update_emp and update_emp.empid == emp.empid %}selected{% endif %}>
+                    {{ emp.empid }}
+                </option>
+            {% endfor %}
+        </select>
+        <br><br>
+        <button class="btn" type="submit" name="fetch">Fetch</button>
+        <br>
+        {% if update_emp %}
+            <div class="input-group">
+                <label>Name</label>
+                <input type="text" name="empname" value="{{ update_emp.empname }}">
+
+                <label>Location</label>
+                <input type="text" name="emploc" value="{{ update_emp.emploc }}">
+
+                <label>Phone</label>
+                <input type="text" name="empphone" value="{{ update_emp.empphone }}">
+                <label>email</label>
+                <input type="text" name="empemail" value="{{ update_emp.empemail }}">
+            </div>
+
+            <button class="btn" type="submit" name="update">Update</button>
+        {% endif %}
+    </form>
+
+    {% if update_msg %}
+        <div class="result">{{ update_msg }}</div>
+    {% endif %}
+        </div>
+
+        <!-- DELETE -->
+        <div class="col">
+            <h2>Delete</h2>
+            <form method="post" action="{% url 'delete_employee' %}">
+        {% csrf_token %}
+
+        <label>Select Employee ID</label>
+        <select name="empid" required>
+            <option value="">-- Select Emp ID --</option>
+            {% for emp in employees %}
+                <option value="{{ emp.empid }}">{{ emp.empid }}</option>
+            {% endfor %}
+        </select>
+<br><br>
+        <button class="btn delete-btn" type="submit">
+            Delete
+        </button>
+                <br><br>
+    </form>
+
+    {% if delete_msg %}
+        <div class="result">{{ delete_msg }}</div>
+    {% endif %}
+</div>
+        </div>
+
+    </div>
+    <br><br>
+    <button class="btn" onclick="window.location.href='{% url 'adminapphomepage' %}'">Homepage</button>
+
+</div>
+    {% endblock %}
+</body>
+</html>
